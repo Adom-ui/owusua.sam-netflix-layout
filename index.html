@@ -1,0 +1,242 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix – Layout Recreation</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+  /* ===============================
+     NETFLIX THEME VARIABLES
+  ================================ */
+  :root {
+    --bg-main: #0b0b0b;
+    --bg-nav: rgba(0,0,0,0.9);
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+    --accent-red: #e50914;
+    --radius: 8px;
+  }
+
+  /* ===============================
+     RESET
+  ================================ */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ===============================
+     NAVBAR
+  ================================ */
+  .navbar {
+    position: sticky;
+    top: 0;
+    height: 68px;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.3));
+    z-index: 1000;
+  }
+
+  .logo {
+    color: var(--accent-red);
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .navbar nav {
+    display: flex;
+    gap: 26px;
+  }
+
+  .navbar nav a {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .navbar nav a:hover { color: var(--text-main); }
+
+  /* ===============================
+     HERO SECTION
+  ================================ */
+  .hero {
+    height: 92vh;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0.3)),
+      url('https://image.tmdb.org/t/p/original/9dKCd55IuTT5QRs989m9Qlb7d2B.jpg')
+      center / cover no-repeat;
+  }
+
+  .hero-content { max-width: 600px; }
+
+  .hero-content h1 {
+    font-size: 3.6rem;
+    font-weight: 900;
+    margin-bottom: 18px;
+  }
+
+  .hero-content p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+  }
+
+  .hero-buttons { display: flex; gap: 16px; }
+
+  .hero-buttons button {
+    padding: 14px 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+  }
+
+  .play { background: white; color: black; }
+  .play:hover { background: #e6e6e6; }
+
+  .info { background: rgba(109,109,110,0.7); color: white; }
+  .info:hover { background: rgba(109,109,110,0.9); }
+
+  /* ===============================
+     ROWS
+  ================================ */
+  .rows { padding: 40px 60px 80px; }
+
+  .row { margin-bottom: 60px; }
+
+  .row h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+
+  .row-posters {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 20px 0;
+  }
+
+  .row-posters::-webkit-scrollbar { display: none; }
+
+  /* ===============================
+     POSTER CARD
+  ================================ */
+  .poster {
+    min-width: 280px;
+    height: 160px;
+    border-radius: var(--radius);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1));
+    border-radius: var(--radius);
+  }
+
+  .poster:hover {
+    transform: scale(1.22);
+    z-index: 20;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+  }
+
+  .poster-title {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    z-index: 2;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+  }
+
+  /* ===============================
+     RESPONSIVE
+  ================================ */
+  @media (max-width: 900px) {
+    .navbar, .hero, .rows { padding-left: 30px; padding-right: 30px; }
+    .hero-content h1 { font-size: 2.6rem; }
+    .poster { min-width: 220px; height: 130px; }
+  }
+
+  @media (max-width: 600px) {
+    .navbar nav { display: none; }
+    .poster { min-width: 180px; height: 110px; }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">NETFLIX</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">TV Shows</a>
+      <a href="#">Movies</a>
+      <a href="#">New & Popular</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Stranger Things</h1>
+      <p>When a young boy vanishes, a small town uncovers a mystery involving secret experiments.</p>
+      <div class="hero-buttons">
+        <button class="play">▶ Play</button>
+        <button class="info">More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROW -->
+  <section class="rows">
+    <div class="row">
+      <h2>Trending Now</h2>
+      <div class="row-posters">
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg')"><div class="poster-title">Oppenheimer</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg')"><div class="poster-title">The Dark Knight</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/4m1Au3YkjqsxF8iwQy0fPYSxE0h.jpg')"><div class="poster-title">John Wick 4</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg')"><div class="poster-title">Avengers: Infinity War</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg')"><div class="poster-title">Dune: Part Two</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/r7XifzvtezNt31ypvsmb6Oqxw49.jpg')"><div class="poster-title">Stranger Things</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/5GA3vV1aWWHTSDO5eno8V5zDo8r.jpg')"><div class="poster-title">Extraction 2</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg')"><div class="poster-title">Money Heist</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/gPbM0MK8CP8A174rmUwGsADNYKD.jpg')"><div class="poster-title">The Witcher</div></div>
+        <div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/pmAv14TPE2vKMIRrVeCd1Ll7K94.jpg')"><div class="poster-title">Top Gun: Maverick</div></div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+```
